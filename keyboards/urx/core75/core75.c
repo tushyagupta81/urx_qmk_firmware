@@ -16,6 +16,7 @@
  */
 
 #include "keyboard_common.h"
+#include "core75.h"
 
 extern void load_custom_rgb(void);
 
@@ -60,7 +61,7 @@ led_config_t g_led_config = { {
 
 
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
-    // Turn off the knob LED  in per key RGB mode 
+    // Turn off the knob LED  in per key RGB mode
     // since the encoder can't be colored from VIA's color-palette
     if (rgb_matrix_get_mode() == RGB_MATRIX_CUSTOM_DIRECT) {
         rgb_matrix_set_color(81, 0, 0, 0);
@@ -113,8 +114,20 @@ void matrix_scan_user(void) {
 #endif
 }
 
+// Original
+// bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+//     return kb_process_record_common(keycode, record);
+// }
+
+// Mine
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    return kb_process_record_common(keycode, record);
+    bool result = kb_process_record_common(keycode, record);
+
+    if (!process_record_user_keymap(keycode, record)) {
+        result = false;
+    }
+
+    return result;
 }
 
 
