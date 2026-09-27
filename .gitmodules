@@ -21,3 +21,6 @@
 	path = lib/lvgl
 	url = https://github.com/qmk/lvgl.git
 	branch = release/v8.2
+[submodule "lib/chibios-contrib/ext/mcux-sdk"]
+	path = lib/chibios-contrib/ext/mcux-sdk
+	url = https://github.com/NXPmicro/mcux-sdk

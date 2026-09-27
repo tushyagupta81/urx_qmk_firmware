@@ -24,5 +24,49 @@ static bool DIRECT(effect_params_t *params) {
 
     return led_max < RGB_MATRIX_LED_COUNT;
 }
+
 #endif
+#endif
+
+RGB_MATRIX_EFFECT(RED_REACTIVE)
+
+#ifdef RGB_MATRIX_CUSTOM_EFFECT_IMPLS
+#define REACTIVE_FADE_MS 500
+
+extern uint8_t reactive_level[RGB_MATRIX_LED_COUNT];
+extern bool reactive_pressed[RGB_MATRIX_LED_COUNT];
+extern uint32_t reactive_last_update;
+
+static bool RED_REACTIVE(effect_params_t *params) {
+    RGB_MATRIX_USE_LIMITS(led_min, led_max);
+
+    uint32_t now = timer_read32();
+    uint32_t elapsed = now - reactive_last_update;
+
+    if (elapsed >= 10) {
+        reactive_last_update = now;
+
+        for (uint8_t i = 0; i < RGB_MATRIX_LED_COUNT; i++) {
+            if (!reactive_pressed[i] && reactive_level[i] > 0) {
+                uint16_t decrease =
+                    ((uint32_t)elapsed * 255) / REACTIVE_FADE_MS;
+
+                if (decrease >= reactive_level[i]) {
+                    reactive_level[i] = 0;
+                } else {
+                    reactive_level[i] -= decrease;
+                }
+            }
+        }
+    }
+
+    for (uint8_t i = led_min; i < led_max; i++) {
+        uint8_t green = reactive_level[i];
+        uint8_t red = 255 - green;
+
+        rgb_matrix_set_color(i, red, green, 0);
+    }
+
+    return led_max < RGB_MATRIX_LED_COUNT;
+}
 #endif

@@ -38,6 +38,7 @@ RGB_MATRIX_CUSTOM_USER = yes
 # Include common library (replaces rdr_lib)
 VPATH += lib/rdmctmzt_common
 EXTRAINCDIRS += $(TOP_DIR)/lib/rdmctmzt_common
+EXTRAINCDIRS += $(TOP_DIR)/lib/chibios/os/oslib/include
 SRC += rdmctmzt_common.c \
 	keyboard_common.c \
 	three_mode.c \
